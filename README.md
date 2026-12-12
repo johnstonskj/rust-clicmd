@@ -5,9 +5,13 @@ This crate provides some composable components for command-line applications.
 <!-- markdownlint-disable MD013 -->
 [![Apache-2.0 License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![MIT License](https://img.shields.io/badge/license-mit-118811.svg)](https://opensource.org/license/mit)
+![maintenance-status](https://img.shields.io/badge/maintenance-actively--developed-brightgreen.svg)
 [![crates.io](https://img.shields.io/crates/v/clicmd.svg)](https://crates.io/crates/clicmd)
-[![docs.rs](https://docs.rs/clicmd/badge.svg)](https://docs.rs/clicmd)
 [![GitHub stars](https://img.shields.io/github/stars/johnstonskj/rust-clicmd.svg)](<https://github.com/johnstonskj/rust-clicmd/stargazers>)
+
+[![Rust Workflow](https://github.com/johnstonskj/rust-clicmd/actions/workflows/rust.yml/badge.svg)](<https://github.com/johnstonskj/rust-clicmd/actions/workflows/rust.yml>)
+[![Security Audit Workflow](https://github.com/johnstonskj/rust-clicmd/actions/workflows/security-audit.yml/badge.svg)](<https://github.com/johnstonskj/rust-clicmd/actions/workflows/security-audit.yml>)
+[![docs.rs](https://docs.rs/clicmd/badge.svg)](https://docs.rs/clicmd)
 <!-- markdownlint-enable MD013 -->
 
 Rather than focus on the Cli structures as primary abstractions, this library
