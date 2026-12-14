@@ -38,7 +38,8 @@ impl CommandOnce for MyCommands {
                 println!("Commit: {}", message);
             }
             MyCommands::Completions(cmd) => {
-                cmd.execute_once_with(<Cli as CommandFactory>::command());
+                let Ok(code) = cmd.execute_once_with(<Cli as CommandFactory>::command());
+                return Ok(code);
             }
         }
         Ok(ExitCode::SUCCESS)

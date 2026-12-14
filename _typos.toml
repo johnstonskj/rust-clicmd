@@ -1,0 +1,3 @@
+[default.extend-identifiers]
+# Public API name; renaming it would break callers.
+infomation = "infomation"

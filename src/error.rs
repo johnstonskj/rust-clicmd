@@ -20,7 +20,7 @@ pub enum CliError {
     )]
     EnvError(#[from] FromEnvError),
 
-    #[error("An error occured initializing the global state; value name: {0:?}")]
+    #[error("An error occurred initializing the global state; value name: {0:?}")]
     InitGlobalFailed(&'static str),
 
     #[error("Sub-process failed with exit status {0:?}")]

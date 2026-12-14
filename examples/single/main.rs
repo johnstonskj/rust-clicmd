@@ -24,8 +24,8 @@ impl CommandOnce for Cli {
     type Error = CliError;
 
     fn execute_once(self) -> Result<Self::Output, Self::Error> {
-        self.verbosity.execute_once()?;
-        self.color.execute_once();
+        let _ = self.verbosity.execute_once()?;
+        let _ = self.color.execute_once();
         println!(
             "Message: {:?}",
             self.message.unwrap_or_else(|| "Hello world".into())
