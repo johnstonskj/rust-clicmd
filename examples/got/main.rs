@@ -1,6 +1,6 @@
 use clicmd::{
     CommandOnce, CommandOnceWith,
-    clap::{Subcommand},
+    clap::Subcommand,
     cli_main,
     commands::{CliWithSubCommands, external::ExternalSubCommand},
     error::CliError,
@@ -39,7 +39,7 @@ impl CommandOnce for MyCommands {
                 println!("Commit: {}", message);
             }
             MyCommands::External(args) => {
-                ExternalSubCommand::from(args).execute_once_with("got".into())?;
+                return ExternalSubCommand::from(args).execute_once_with("got".into());
             }
         }
         Ok(ExitCode::SUCCESS)

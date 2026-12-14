@@ -11,7 +11,7 @@
 //! followed by a hyphen and the sub-command name.
 //!
 //! # Examples
-//! 
+//!
 //! In this case the external subcommand `ls` will be executed with the `--color` argument.
 //!
 //! ```rust
@@ -23,7 +23,7 @@
 //! ```
 //!
 //! In this case the external subcommand `my-ls` will be executed with the `--color` argument.
-//! 
+//!
 //! ```rust
 //! use clicmd::{CommandOnceWith, commands::external::ExternalSubCommand};
 //!
@@ -74,16 +74,16 @@ macro_rules! external_command {
 /// executable name to run, all other values are arguments to that executable.
 ///
 /// # Example
-/// 
+///
 /// There are a couple of important points to note when using external subcommands:
-/// 
+///
 /// 1. The command itself has to be present in the format shown, with the `external_subcommand`
 ///    attribute and with *only* the string vector.
 /// 2. The first element in the array represents the external sub-command executable name, hence
 ///    the `num_args` constraint, and subsequent elements are treated as arguments to that
 ///    executable.
-/// 3. The `ExternalSubCommand` struct is used to wrap the arguments and execute the external 
-///    command, and is easily constructed using the `From` trait with the vector of strings from 
+/// 3. The `ExternalSubCommand` struct is used to wrap the arguments and execute the external
+///    command, and is easily constructed using the `From` trait with the vector of strings from
 ///    above.
 /// 4. This command implements both `execute_once` and `execute_once_with`, the difference being
 ///    that the latter form takes a string that will be a prefix used to construct the executable
@@ -92,9 +92,9 @@ macro_rules! external_command {
 /// ```rust
 /// # use clap::Subcommand;
 /// # use clicmd::{
-/// #     CommandOnce, 
-/// #     CommandOnceWith, 
-/// #     error::CliError, 
+/// #     CommandOnce,
+/// #     CommandOnceWith,
+/// #     error::CliError,
 /// #     commands::{CliWithSubCommands, external::ExternalSubCommand},
 /// # };
 /// # use std::process::ExitCode;
@@ -106,18 +106,18 @@ macro_rules! external_command {
 ///     #[command(external_subcommand)]
 ///     External(#[arg(num_args = 1..)] Vec<String>),
 /// }
-/// 
+///
 /// type Cli = CliWithSubCommands<MyCommands>;
-/// 
+///
 /// impl CommandOnce for MyCommands {
 ///     type Output = ExitCode;
 ///     type Error = CliError;
-/// 
+///
 ///     fn execute_once(self) -> Result<Self::Output, Self::Error> {
 ///         match self {
 ///             // ...
 ///             MyCommands::External(args) => {
-///                 ExternalSubCommand::from(args) 
+///                 ExternalSubCommand::from(args)
 ///                     .execute_once_with("got".into())?;
 ///             }
 ///         }
@@ -125,12 +125,12 @@ macro_rules! external_command {
 ///     }
 /// }
 /// ```
-/// 
+///
 /// See the code in `examples/got/main.rs` for a complete working example.
 ///
 /// Alternatively, to save hard coding the prefix string, you can dynamically obtain the command
 /// name from the CLI command factory.
-/// 
+///
 /// ```rust,ignore
 /// let command = <Cli as CommandFactory>::command();
 /// let name = command.get_name();
@@ -138,12 +138,12 @@ macro_rules! external_command {
 /// ```
 ///
 /// Or, you can use the crate name as the prefix.
-/// 
+///
 /// ```rust,ignore
 /// const CRATE_NAME: &str = env!("CARGO_PKG_NAME");
 /// ExternalSubCommand::from(args).execute_once_with(CRATE_NAME.into())?;
 /// ```
-/// 
+///
 #[derive(Debug)]
 pub struct ExternalSubCommand {
     args: Vec<String>,
@@ -192,7 +192,7 @@ impl ExternalSubCommand {
                 }
                 Err(e) => {
                     error!("sub-process execution failed with error {e}");
-                    sub_process_error(&command.get_program(), e).print();
+                    sub_process_error(command.get_program(), e).print();
                     Ok(ExitCode::FAILURE)
                 }
             },

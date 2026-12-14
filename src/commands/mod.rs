@@ -59,8 +59,9 @@ where
             "CliWithSubCommands::execute(verbosity: {:?}, color: {:?})",
             self.verbosity, self.color
         );
-        self.verbosity.execute_once()?;
-        self.color.execute_once();
+        // These only set global state; their exit codes are always success.
+        let _ = self.verbosity.execute_once()?;
+        let _ = self.color.execute_once();
         self.command.execute_once()
     }
 }
