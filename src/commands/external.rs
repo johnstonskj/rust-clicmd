@@ -260,7 +260,7 @@ impl ExternalSubCommand {
 
 fn missing_executable(name: &str) -> Message {
     Message::error("no executable found for external command")
-        .with_context(format!("exectable name: `{}`", name))
+        .with_context(format!("executable name: `{}`", name))
         .with_note(Note::help(format!(
             "check that the executable `{}` exists and is in $PATH",
             name
@@ -268,7 +268,7 @@ fn missing_executable(name: &str) -> Message {
 }
 
 fn sub_process_error<E: std::error::Error>(path: &OsStr, error: E) -> Message {
-    Message::error("an error occured trying to run a sub-process")
+    Message::error("an error occurred trying to run a sub-process")
         .with_context(format!("Executable path `{:?}`", path))
         .with_note(Note::note(format!("reported error: {error}")))
 }

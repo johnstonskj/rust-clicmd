@@ -28,7 +28,7 @@ pub use tracing_subscriber::filter::LevelFilter;
 ///
 #[derive(Debug, Default, Args)]
 pub struct Verbosity {
-    #[doc = "Increase logging verbosity by one level per occurance."]
+    #[doc = "Increase logging verbosity by one level per occurrence."]
     #[arg(
         long,
         short = 'v',
@@ -38,7 +38,7 @@ pub struct Verbosity {
     #[cfg(feature = "verbosity")]
     verbose: u8,
 
-    #[doc = "Decrease logging verbosity by one level per occurance."]
+    #[doc = "Decrease logging verbosity by one level per occurrence."]
     #[arg(
         long,
         short = 'q',
